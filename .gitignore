@@ -1,0 +1,39 @@
+# Environment variables and secrets (critical - never commit real keys)
+.env
+.env.*
+.env.local
+*.env
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+
+# Python virtual environments & cache
+__pycache__/
+*.py[cod]
+*.pyc
+*$py.class
+*.so
+.Python
+backend/venv/
+backend/.venv/
+venv/
+.venv/
+env/
+ENV/
+
+# Node & Frontend Build
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+dist-ssr/
+
+# Backend generated cache
+backend/generated/
+
+# OS and Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

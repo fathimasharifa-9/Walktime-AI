@@ -1,0 +1,132 @@
+[
+  {
+    "id": "hampi-virupaksha",
+    "name": "Virupaksha Temple & Sacred Centre, Hampi",
+    "district": "Vijayanagara",
+    "dynasty": "Vijayanagara Empire",
+    "period": "14th – 16th Century CE (Shrine origins trace to 7th Century CE)",
+    "latitude": 15.3350,
+    "longitude": 76.4600,
+    "coordinatesNote": "Approximate coordinate for prototype demonstration; must be verified by the user before real-world travel.",
+    "shortSummary": "The sacred spiritual heart of the Vijayanagara Empire situated on the banks of the Tungabhadra River, with an unbroken lineage of living worship spanning over a millennium.",
+    "history": [
+      "The Virupaksha Temple, dedicated to Lord Shiva as Virupaksha (the consort of the local folk goddess Pampa), predates the founding of the Vijayanagara Empire itself. Inscriptional evidence reveals early shrines dating back to the 7th-century Badami Chalukyas and Hoysala periods, but it was transformed into a monumental architectural complex under the patronage of the Sangama and Tuluva dynasties of Vijayanagara.",
+      "The temple expanded dramatically in 1509–1510 CE under the greatest emperor of the Vijayanagara dynasty, Sri Krishnadevaraya, who constructed the magnificent 50-metre eastern Gopuram (gateway tower) and the grand open pillared hall (ranga mandapa) to commemorate his coronation. The complex includes multi-tiered halls, carved stone friezes depicting the Ramayana and Mahabharata, and a remarkable pinhole camera effect where an inverted shadow of the main tower is cast into a darkened rear sanctum.",
+      "When the imperial capital of Vijayanagara fell after the Battle of Talikota in 1565 CE, much of the metropolis was sacked and abandoned, yet worship at the Virupaksha sanctum continued without disruption. Today it remains a UNESCO World Heritage site and an active place of pilgrimage amidst the surreal boulder-strewn granite landscape of Hampi."
+    ],
+    "facts": [
+      "Features an inverted pinhole camera optic inside an inner shrine chamber that projects the upside-down silhouette of the 50-meter eastern gopuram.",
+      "One of the very few monuments in Hampi where daily rituals and worship have continued unbroken from ancient times to the present day.",
+      "The famous stone bazaar street stretching 700 meters in front of the temple was once a vibrant international gemstone and silk marketplace.",
+      "The ranga mandapa ceiling houses rare surviving 16th-century Vijayanagara tempera mural paintings illustrating scenes from Hindu epics.",
+      "The resident temple elephant, Lakshmi, is revered by pilgrims and tourists as she blesses visitors entering the courtyard."
+    ],
+    "visitingTip": "Visit early in the morning at sunrise (around 6:30 AM) to avoid the mid-day Deccan plateau heat and witness the morning pooja along the Tungabhadra river steps.",
+    "wikipedia_title": "Virupaksha_Temple,_Hampi",
+    "imagePrompt": "Cinematic historical reconstruction of the grand Virupaksha Temple at Hampi during the golden age of Krishnadevaraya in 1515 CE, towering gopuram adorned with detailed carvings, vibrant temple bazaar filled with merchants trading silks and jewels, sacred Tungabhadra river flowing with coracles in the background, warm golden hour twilight illumination, highly detailed matte painting style."
+  },
+  {
+    "id": "badami-caves",
+    "name": "Badami Cave Temples",
+    "district": "Bagalkote",
+    "dynasty": "Early Chalukyas of Vatapi",
+    "period": "6th – 8th Century CE",
+    "latitude": 15.9189,
+    "longitude": 75.6841,
+    "coordinatesNote": "Approximate coordinate for prototype demonstration; must be verified by the user before real-world travel.",
+    "shortSummary": "A magnificent quartet of rock-cut monolithic cave sanctuaries carved into deep red sandstone bluffs overlooking the serene waters of Agastya Lake.",
+    "history": [
+      "Vatapi (modern Badami) served as the regal capital of the Early Chalukya dynasty from 540 CE to 757 CE, founded by King Pulakeshin I who chose the rugged sandstone ravine for its natural defensive bastions. Over the next two centuries, the Chalukyan monarchs excavated a series of four cave temples directly into the living red cliffs, pioneering stone architecture that synthesized northern Nagara and southern Dravida aesthetics.",
+      "Cave 1 is dedicated to Shiva, famously enshrining an 18-armed relief of dancing Nataraja displaying 81 distinct mudras (dance postures). Cave 2 and Cave 3 are dedicated to Vishnu, with Cave 3 being the largest and most intricately sculpted—bearing a crucial royal inscription by King Mangalesha dating its completion precisely to the Saka year 500 (578 CE). Cave 4, excavated somewhat later, represents Jainism with serene carvings of Tirthankara Parshvanatha and Lord Mahavira.",
+      "The Badami caves represent a watershed moment in Indian temple architecture, transitioning royal patronage from perishable timber and brick structures into permanent monolithic rock excavations, directly influencing subsequent cave art at Ellora and the shore architecture of the Pallavas."
+    ],
+    "facts": [
+      "Cave 1 features the celebrated high-relief sculpture of Nataraja with 18 arms, ingeniously arranged so that any combination of arms forms a canonical Bharatanatyam gesture.",
+      "Cave 3 contains the earliest firmly dated Hindu cave temple inscription in peninsular India, executed on the orders of Chalukya King Mangalesha in 578 CE.",
+      "Overlooks the ancient Agastya Lake (Agastya Tirtha), whose waters were historically believed by locals to possess healing and curative properties.",
+      "The four caves showcase interfaith harmony of the Chalukyan court, encompassing Shaivism, Vaishnavism, and Jainism within the same cliff face.",
+      "Traces of original 6th-century fresco pigments are still visible on the ceilings of Cave 3, representing some of the oldest surviving post-Ajanta Hindu paintings."
+    ],
+    "visitingTip": "Climb up the stone steps in the late afternoon; the golden-red sandstone cliffs glow intensely in the setting sun across Agastya Lake.",
+    "wikipedia_title": "Badami_cave_temples",
+    "imagePrompt": "Historical artistic reconstruction of the 6th-century Badami Cave Temples in their pristine prime under King Mangalesha, 578 CE, stone carvers and Chalukyan royal court procession in front of Cave 3, Agastya Tirtha lake reflecting glowing red sandstone cliffs in evening dusk, traditional oil oil torches illuminating carved monolithic relief columns, cinematic realism."
+  },
+  {
+    "id": "belur-chennakeshava",
+    "name": "Chennakeshava Temple, Belur",
+    "district": "Hassan",
+    "dynasty": "Hoysala Empire",
+    "period": "1117 CE – Early 13th Century CE",
+    "latitude": 13.1625,
+    "longitude": 75.8596,
+    "coordinatesNote": "Approximate coordinate for prototype demonstration; must be verified by the user before real-world travel.",
+    "shortSummary": "The pinnacle of Hoysala soapstone architecture, celebrated for its star-shaped sanctum and forty-two breath-taking bracket figures of celestial dancers.",
+    "history": [
+      "The Chennakeshava Temple (meaning 'Handsome Keshava', a form of Vishnu) at Belur was commissioned by King Vishnuvardhana of the Hoysala Empire in 1117 CE. Historical accounts celebrate its foundation as both a commemoration of his momentous military victory over the Cholas at the Battle of Talakadu, and his formal embrace of Sri Vaishnavism guided by the philosopher-saint Ramanujacharya.",
+      "Constructed from chloritic schist (soft green-grey soapstone), the craftsmen achieved unprecedented filigree precision that resembles fine ivory carving or goldsmithing rather than masonry. The temple stands on a wide star-shaped raised platform (jagati), allowing devotees to circumambulate and admire the continuous narrative bands: hundreds of uniquely carved elephants at the base, followed by lions, charging horses, floral scrolls, and epic scenes from the Puranas.",
+      "The construction was so meticulously detailed that it took 103 years across three generations of Hoysala kings—completed finally under King Vishnuvardhana's grandson, Veera Ballala II. In 2023, the Sacred Ensembles of the Hoysalas at Belur, Halebidu, and Somanathapura were inscribed as a UNESCO World Heritage Site."
+    ],
+    "facts": [
+      "Features 42 famous 'Madanikas' or bracket figures portraying celestial maidens in dynamic dance, music, and beauty poses with lifelike jewelry and hairstyles.",
+      "The master sculptors, including Ruvari Mallitamma and Dasoja of Balligavi, were granted the rare privilege of signing their names on individual stone panels.",
+      "The gravity-defying 'Gravity Pillar' (Deepa Stambha) in the courtyard stands 42 feet high on its own center of gravity without a subterranean foundation.",
+      "Built on a stellate (star-shaped) plinth, which maximized surface area for thousands of intricate horizontal relief carvings.",
+      "Took over a century (103 years) of continuous artisanal labor to reach full architectural completion."
+    ],
+    "visitingTip": "Hire an official ASI guide or carry a small torch light to inspect the ceiling carvings inside the Navaranga hall, where intricate concentric stone domes are hollowed out.",
+    "wikipedia_title": "Chennakeshava_Temple,_Belur",
+    "imagePrompt": "Cinematic historical reconstruction of the star-shaped Chennakeshava Temple at Belur during its royal dedication ceremony in 1117 CE by Hoysala King Vishnuvardhana, priests and court dancers dressed in fine silks, intricately carved grey soapstone walls glistening in morning sunlight, incense smoke wafting through pillared corridors, rich atmospheric lighting."
+  },
+  {
+    "id": "mysore-palace",
+    "name": "Mysore Palace (Amba Vilas)",
+    "district": "Mysuru",
+    "dynasty": "Wadiyar Dynasty",
+    "period": "1897 – 1912 CE",
+    "latitude": 12.3052,
+    "longitude": 76.6552,
+    "coordinatesNote": "Approximate coordinate for prototype demonstration; must be verified by the user before real-world travel.",
+    "shortSummary": "The magnificent seat of the Wadiyar Maharajas of Mysore, blending Hindu, Rajput, Islamic, and Gothic architectural styles into a regal Indo-Saracenic masterpiece.",
+    "history": [
+      "The Wadiyar dynasty established their rule over the kingdom of Mysore in 1399 CE, originally constructing a wooden fort and palace inside the historic old city. However, during the wedding festivities of Princess Jayalakshammanni in 1897, the ancient timber structure was tragically engulfed and destroyed by a catastrophic fire.",
+      "The visionary Queen Regent Maharani Kempananjammanni Vani Vilasa Sannidhana and her young son, Maharaja Krishnaraja Wadiyar IV, promptly commissioned renowned British architect Lord Henry Irwin to design a fireproof, grand palace that would immortalize the cultural splendor of Mysore. Constructed between 1897 and 1912 using fine grey granite and pink marble domes, the palace reflects the eclectic Indo-Saracenic architectural renaissance.",
+      "The interior boasts the palatial Durbar Hall with sculpted Mahishasuramardini arches, the Kalyana Mantapa (octagonal royal marriage pavilion) topped by peacock-motif Bohemian stained glass imported from Glasgow, and solid silver doors leading into royal chambers. Today it is one of the most visited monuments in India, illuminated by nearly 100,000 incandescent bulbs on Sundays and during the famous Mysore Dasara festival."
+    ],
+    "facts": [
+      "The palace exterior is illuminated by approximately 97,000 electric light bulbs, transforming it into a glowing golden citadel on festive evenings.",
+      "The octagonal Kalyana Mantapa (Marriage Pavilion) has a magnificent vaulted stained-glass ceiling manufactured by the Walter Macfarlane Saracen foundry in Glasgow, Scotland.",
+      "Houses the legendary Golden Throne (Chinnada Simhasana), crafted from 200 kilograms of pure gold, assembled and exhibited exclusively during the annual Dasara festivities.",
+      "Floor mosaics inside the palace are made of imported English ceramic tiles arranged in intricate floral and peacock patterns.",
+      "Surrounded by twelve historic Hindu temples spanning from the 14th century to modern times within the fortified palace grounds."
+    ],
+    "visitingTip": "Plan your visit to catch the Sunday evening illumination between 7:00 PM and 7:45 PM when the entire palace facade glows with nearly a hundred thousand lights.",
+    "wikipedia_title": "Mysore_Palace",
+    "imagePrompt": "Grand historical painting of the newly completed Mysore Palace in 1912 CE during the royal Dasara festival under Maharaja Krishnaraja Wadiyar IV, royal elephant procession draped in ceremonial gold howdahs, majestic granite facade with pink marble domes, twilight sky reflecting golden torches, festive regal grandeur in ultra-detailed oil painting style."
+  },
+  {
+    "id": "gol-gumbaz",
+    "name": "Gol Gumbaz, Vijayapura",
+    "district": "Vijayapura",
+    "dynasty": "Adil Shahi Dynasty",
+    "period": "1626 – 1656 CE",
+    "latitude": 16.8312,
+    "longitude": 75.7363,
+    "coordinatesNote": "Approximate coordinate for prototype demonstration; must be verified by the user before real-world travel.",
+    "shortSummary": "The colossal mausoleum of Sultan Mohammed Adil Shah, boasting one of the largest unsupported masonry domes in the world and an uncanny whispering gallery.",
+    "history": [
+      "Gol Gumbaz (literally 'Circular Dome') was conceived and constructed as the final resting place of Mohammed Adil Shah, the seventh Sultan of the Bijapur Sultanate, who reigned from 1627 to 1656 CE. Ambitious to build a tomb that would dwarf the Ibrahim Rouza of his father, the Sultan hired the master Persian architect Yaqut of Dabul to engineer this monumental cubic structure of dark grey basalt.",
+      "The central architectural triumph of Gol Gumbaz is its stupendous circular dome, which measures approximately 44 meters (144 feet) in external diameter. Remarkably, the colossal dome sits atop a massive square chamber without any central interior pillar support, supported instead by an ingenious system of eight interlocking intersecting stone squinches that evenly distribute its enormous weight across the massive masonry walls.",
+      "Running around the interior rim of the dome, eleven feet above the floor, is the celebrated Whispering Gallery. Due to the acoustic geometry of the acoustic vault, the faintest whisper or rustle of paper against the curved wall travels uninterrupted along the perimeter to be heard clearly across 38 meters on the opposite side, and a sharp sound echoes repeatedly 7 to 10 distinct times."
+    ],
+    "facts": [
+      "Its hemispherical dome is the second largest unsupported masonry dome in the world, surpassed in ancient masonry engineering only by St. Peter's Basilica in Rome.",
+      "The 'Whispering Gallery' reflects the softest audible whisper clearly across a diameter of 38 meters, with single claps reverberating up to 10 times.",
+      "The building is flanked by four distinctive octagonal seven-storey minarets, each housing a winding internal stone staircase leading to the dome balcony.",
+      "Constructed entirely without internal pillars; the entire massive load is carried by intersecting arch squinches.",
+      "The tomb chamber at the bottom contains the false cenotaphs of Mohammed Adil Shah, his two wives, his mistress Rhambha, and his grandson."
+    ],
+    "visitingTip": "Arrive immediately when the gates open at 6:00 AM. Experience the Whispering Gallery before the crowds arrive, when acoustic silence allows the multi-echo phenomenon to be experienced with absolute clarity.",
+    "wikipedia_title": "Gol_Gumbaz",
+    "imagePrompt": "Epic historical reconstruction of Gol Gumbaz in 1656 CE at the completion of Mohammed Adil Shah's mausoleum in Bijapur, colossal basalt masonry dome rising against a crimson Deccan sunset, Adil Shahi royal cavalry and Persian emissaries in the courtyard, dramatic shadows, architectural masterpiece in matte cinematic style."
+  }
+]
