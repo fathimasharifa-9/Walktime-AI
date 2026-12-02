@@ -1,5 +1,6 @@
 import os
 import json
+import re
 import time
 import math
 import urllib.parse
@@ -48,6 +49,34 @@ def load_monuments() -> List[Dict[str, Any]]:
 
 # In-memory store of loaded monuments
 MONUMENTS = load_monuments()
+
+# Per-monument component data for the 3D explore view (one JSON file per monument).
+COMPONENTS_DIR = BACKEND_DIR / "data" / "components"
+if not COMPONENTS_DIR.exists():
+    COMPONENTS_DIR = BACKEND_DIR.parent / "frontend" / "src" / "data" / "components"
+
+def load_components(monument_id: str) -> Optional[Dict[str, Any]]:
+    """Loads the component data set for one monument, or None when it has none yet."""
+    if not re.fullmatch(r"[a-z0-9-]+", monument_id or ""):
+        return None
+    path = COMPONENTS_DIR / f"{monument_id}.json"
+    if not path.exists():
+        return None
+    with open(path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+def find_component(monument_id: Optional[str], component_id: Optional[str]) -> Optional[Dict[str, Any]]:
+    """Returns one component with its source list resolved to titles and URLs."""
+    if not monument_id or not component_id:
+        return None
+    data = load_components(monument_id)
+    if not data:
+        return None
+    component = next((c for c in data.get("components", []) if c.get("id") == component_id), None)
+    if not component:
+        return None
+    sources = data.get("sources", {})
+    return {**component, "sourceList": [sources[k] for k in component.get("sources", []) if k in sources]}
 
 # In-memory cache for Wikipedia summaries: { monument_id: WikiData }
 WIKI_CACHE: Dict[str, Dict[str, Any]] = {}
@@ -147,11 +176,13 @@ class ChatMessage(BaseModel):
 class ChatRequest(BaseModel):
     message: str = Field(..., min_length=1, max_length=2000, description="User question")
     monumentId: Optional[str] = Field(None, description="Optional ID of the currently viewed monument")
+    componentId: Optional[str] = Field(None, description="Optional ID of the part of the monument selected in the 3D view")
     history: Optional[List[ChatMessage]] = Field(default=[], description="Recent conversation turns")
 
 class ChatResponse(BaseModel):
     reply: str
     monumentId: Optional[str] = None
+    componentId: Optional[str] = None
 
 class ReconstructRequest(BaseModel):
     monumentId: str = Field(..., description="Monument ID to reconstruct")
@@ -201,6 +232,17 @@ def get_monument(monument_id: str):
         )
     return monument
 
+@app.get("/api/monuments/{monument_id}/components")
+def get_monument_components(monument_id: str):
+    """Returns the 3D component data (parts, sources, viewpoints) for a monument."""
+    data = load_components(monument_id)
+    if not data:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"No 3D component data for '{monument_id}' yet",
+        )
+    return data
+
 @app.get("/api/wiki/{monument_id}", response_model=WikiResponse)
 def get_wiki_summary(monument_id: str):
     """
@@ -239,12 +281,10 @@ def build_context_fallback_reply(
     """
     if not monument:
         return (
-            "🏛️ **Namaskara! I am your WalkTime Karnataka Historian.**\n\n"
-            "Karnataka's architectural legacy is one of the grandest in India. "
-            "Our five sovereign wonders encompass the ancient boulder temples of the Vijayanagara Empire at Hampi, "
-            "the 6th-century Chalukyan rock-cut caves of Badami, the Hoysala star-shaped soapstone poetry at Belur, "
-            "the 100,000 glowing bulbs of Mysore Palace, and the colossal acoustic dome of Gol Gumbaz.\n\n"
-            "Select any monument to discover its history, verified marvels, and visiting tips!"
+            "**Namaskara.**\n\n"
+            "WalkTime covers five monuments: the Virupaksha temple at Hampi, the Chalukyan "
+            "cave temples of Badami, the Hoysala temple at Belur, Mysore Palace and Gol Gumbaz.\n\n"
+            "Open any of them to read its history and ask questions about it."
         )
 
     name = monument.get("name")
@@ -256,13 +296,13 @@ def build_context_fallback_reply(
     history = monument.get("history", [])
     tip = monument.get("visitingTip")
 
-    sections = [f"🏛️ **{name}** ({dynasty} • {period}) — *{district} District*"]
+    sections = [f"**{name}** ({dynasty}, {period}), {district} district"]
 
     # Incorporate Wikipedia summary
     if wiki_extract:
-        sections.append(f"**Historical Overview (Wikipedia):**\n{wiki_extract}")
+        sections.append(f"**From Wikipedia:** {wiki_extract}")
     elif short_summary:
-        sections.append(f"**Historical Overview:**\n{short_summary}")
+        sections.append(short_summary)
 
     q_lower = question.lower()
 
@@ -284,11 +324,48 @@ def build_context_fallback_reply(
             sections.append("**Verified Chronicles:**\n" + "\n".join(f"• {f}" for f in facts[:3]))
 
     if tip and any(k in q_lower for k in ["visit", "tip", "when", "time", "reach", "morning", "sunset"]):
-        sections.append(f"💡 **Visiting Advisory:** {tip}")
+        sections.append(f"**Visiting tip:** {tip}")
 
     return "\n\n".join(sections)
 
-def build_system_prompt(monument_id: Optional[str], wiki_extract: Optional[str] = None) -> str:
+def build_component_fallback_reply(monument: Dict[str, Any], component: Dict[str, Any], question: str) -> str:
+    """
+    Offline answer about one part of a monument, built only from its sourced record.
+    Disputed points are reported as disputed; nothing is added.
+    """
+    heading = f"**{component.get('name')}**"
+    if component.get("period"):
+        heading += f", {component['period']}"
+    sections = [heading, component.get("summary", "")]
+    q = question.lower()
+
+    def add(label: str, key: str) -> None:
+        if component.get(key):
+            sections.append(f"**{label}:** {component[key]}")
+
+    if any(k in q for k in ["who", "built", "when", "date", "old", "king", "patron", "century", "restor", "repair"]):
+        add("History", "significance")
+        add("Building and repair", "construction")
+    elif any(k in q for k in ["model", "accura", "3d", "measure", "real", "reconstruct"]):
+        add("How this part was modelled", "modelNote")
+    elif any(k in q for k in ["look", "style", "architect", "pillar", "stone", "storey", "tower", "describe"]):
+        add("Description", "description")
+        add("Style", "style")
+    else:
+        add("Description", "description")
+        add("History", "significance")
+
+    facts = component.get("facts") or []
+    if facts:
+        sections.append("\n".join(f"• {f}" for f in facts[:3]))
+    source_titles = [s.get("title") for s in component.get("sourceList", []) if s.get("title")]
+    if source_titles:
+        sections.append("**Sources:** " + "; ".join(source_titles[:4]))
+    return "\n\n".join(s for s in sections if s)
+
+def build_system_prompt(
+    monument_id: Optional[str], wiki_extract: Optional[str] = None, component: Optional[Dict[str, Any]] = None
+) -> str:
     """
     Constructs the system prompt for the Gemini historian with monument data and Wikipedia extract.
     """
@@ -317,6 +394,27 @@ Key Verified Facts:
 
 Visiting Advisory:
 {active_monument.get('visitingTip')}
+"""
+
+    if active_monument and component:
+        facts_text = "\n".join(f"- {f}" for f in component.get("facts", []))
+        sources_text = "\n".join(f"- {s.get('title')}" for s in component.get("sourceList", []))
+        monument_context += f"""
+SELECTED PART OF THE MONUMENT (the visitor is looking at this in the 3D model; answer about it first):
+Name: {component.get('name')} ({component.get('kind')})
+Period: {component.get('period')}
+Style: {component.get('style')}
+Summary: {component.get('summary')}
+Description: {component.get('description')}
+History and attribution: {component.get('significance')}
+Building and repair: {component.get('construction')}
+Facts:
+{facts_text}
+How the 3D model represents it: {component.get('modelNote')}
+Sources for this record:
+{sources_text}
+
+When sources disagree about this part (dates, builder, dimensions), say that they disagree and give each view. Do not settle a dispute the record leaves open.
 """
 
     return f"""You are "WalkTime Historian", an engaging, warm, scholarly AI guide dedicated EXCLUSIVELY to the living history, ancient empires, and architecture of Karnataka, India.
@@ -415,16 +513,23 @@ async def chat_endpoint(request_body: ChatRequest, request: Request):
             except Exception:
                 pass
 
+    component = find_component(request_body.monumentId, request_body.componentId) if active_monument else None
+    component_id = component.get("id") if component else None
+
+    def fallback_reply() -> str:
+        if component:
+            return build_component_fallback_reply(active_monument, component, request_body.message)
+        return build_context_fallback_reply(active_monument, wiki_extract, request_body.message)
+
     load_dotenv(override=True)
     current_key = os.getenv("GEMINI_API_KEY", "").strip()
 
     # If GEMINI_API_KEY is missing or default placeholder, return context-based fallback answer
     if not current_key or current_key == "your_gemini_api_key_here":
-        reply = build_context_fallback_reply(active_monument, wiki_extract, request_body.message)
-        return ChatResponse(reply=reply, monumentId=request_body.monumentId)
+        return ChatResponse(reply=fallback_reply(), monumentId=request_body.monumentId, componentId=component_id)
 
-    # Build full prompt including monument JSON & Wikipedia extract
-    system_prompt = build_system_prompt(request_body.monumentId, wiki_extract=wiki_extract)
+    # Build full prompt including monument JSON, Wikipedia extract and the selected part
+    system_prompt = build_system_prompt(request_body.monumentId, wiki_extract=wiki_extract, component=component)
     reply_text = call_gemini_api(
         api_key=current_key,
         system_prompt=system_prompt,
@@ -434,9 +539,9 @@ async def chat_endpoint(request_body: ChatRequest, request: Request):
 
     # If Gemini failed (e.g. quota, bad key), gracefully deliver the context fallback answer
     if not reply_text:
-        reply_text = build_context_fallback_reply(active_monument, wiki_extract, request_body.message)
+        reply_text = fallback_reply()
 
-    return ChatResponse(reply=reply_text, monumentId=request_body.monumentId)
+    return ChatResponse(reply=reply_text, monumentId=request_body.monumentId, componentId=component_id)
 
 @app.post("/api/reconstruct", response_model=ReconstructResponse)
 async def reconstruct_endpoint(request_body: ReconstructRequest):
@@ -454,7 +559,7 @@ async def reconstruct_endpoint(request_body: ReconstructRequest):
     # 1. Check if already generated and cached on disk
     if cached_file.exists() and cached_file.stat().st_size > 1000:
         return ReconstructResponse(
-            imageUrl=f"http://127.0.0.1:8000/generated/{monument_id}.jpg",
+            imageUrl=f"/generated/{monument_id}.jpg",
             cached=True,
             monumentId=monument_id,
             disclaimer=disclaimer_text,
@@ -494,7 +599,7 @@ async def reconstruct_endpoint(request_body: ReconstructRequest):
                 f.write(resp.content)
 
             return ReconstructResponse(
-                imageUrl=f"http://127.0.0.1:8000/generated/{monument_id}.jpg",
+                imageUrl=f"/generated/{monument_id}.jpg",
                 cached=False,
                 monumentId=monument_id,
                 disclaimer=disclaimer_text,
@@ -503,7 +608,7 @@ async def reconstruct_endpoint(request_body: ReconstructRequest):
             # If rate limited (402) or service unavailable (503), check if we have any fallback image
             if cached_file.exists():
                 return ReconstructResponse(
-                    imageUrl=f"http://127.0.0.1:8000/generated/{monument_id}.jpg",
+                    imageUrl=f"/generated/{monument_id}.jpg",
                     cached=True,
                     monumentId=monument_id,
                     disclaimer=disclaimer_text,

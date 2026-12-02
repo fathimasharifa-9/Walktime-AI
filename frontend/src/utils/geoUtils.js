@@ -1,3 +1,4 @@
+import karnatakaBoundary from '../data/karnatakaBoundary.json';
 /**
  * geoUtils.js
  * 
@@ -61,9 +62,41 @@ export function formatDistance(km) {
  * @param {number} lon 
  * @returns {boolean} True if coordinates fall within Karnataka boundaries
  */
+// The bundled state outline is coarse (~30 points), so points within this
+// distance of its edge also count as inside (e.g. Bidar sits ~24 km outside it).
+const BORDER_TOLERANCE_KM = 25;
+
+function distanceToSegmentKm(lat, lon, [x1, y1], [x2, y2]) {
+  // Equirectangular projection is accurate enough at this scale.
+  const k = Math.cos((lat * Math.PI) / 180);
+  const px = lon * k, ax = x1 * k, bx = x2 * k;
+  const dx = bx - ax, dy = y2 - y1;
+  const lenSq = dx * dx + dy * dy;
+  let t = lenSq ? ((px - ax) * dx + (lat - y1) * dy) / lenSq : 0;
+  t = Math.max(0, Math.min(1, t));
+  return Math.hypot(px - ax - t * dx, lat - y1 - t * dy) * 111.2;
+}
+
 export function isInsideKarnataka(lat, lon) {
   if (typeof lat !== 'number' || typeof lon !== 'number') return false;
-  return lat >= 11.5 && lat <= 18.5 && lon >= 74.0 && lon <= 78.6;
+  const { coordinates } = karnatakaBoundary;
+
+  // Ray-casting point-in-polygon against the state outline ([lon, lat] pairs).
+  let inside = false;
+  for (let i = 0, j = coordinates.length - 1; i < coordinates.length; j = i++) {
+    const [xi, yi] = coordinates[i];
+    const [xj, yj] = coordinates[j];
+    if ((yi > lat) !== (yj > lat) && lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) {
+      inside = !inside;
+    }
+  }
+  if (inside) return true;
+
+  return coordinates.some(
+    (point, i) =>
+      distanceToSegmentKm(lat, lon, point, coordinates[(i + 1) % coordinates.length]) <=
+      BORDER_TOLERANCE_KM
+  );
 }
 
 /**
@@ -72,12 +105,12 @@ export function isInsideKarnataka(lat, lon) {
 export const SIMULATED_LOCATIONS = [
   {
     id: 'real-gps',
-    label: '📡 Real Browser GPS (Device Location)',
+    label: 'My current location',
     isReal: true,
   },
   {
     id: 'sim-hampi',
-    label: '🏛️ Hampi (Virupaksha Temple area)',
+    label: 'Hampi',
     lat: 15.3350,
     lon: 76.4600,
     name: 'Hampi, Vijayanagara',
@@ -85,7 +118,7 @@ export const SIMULATED_LOCATIONS = [
   },
   {
     id: 'sim-hampi-near',
-    label: '🚶 2.5 km from Hampi (Nearby Walking Test)',
+    label: 'Near Hampi (2.5 km away)',
     lat: 15.3450,
     lon: 76.4400,
     name: 'Near Hampi Sacred Complex',
@@ -93,7 +126,7 @@ export const SIMULATED_LOCATIONS = [
   },
   {
     id: 'sim-badami',
-    label: '🪨 Badami Cave Temples',
+    label: 'Badami',
     lat: 15.9189,
     lon: 75.6841,
     name: 'Badami, Bagalkote',
@@ -101,7 +134,7 @@ export const SIMULATED_LOCATIONS = [
   },
   {
     id: 'sim-belur',
-    label: '✨ Belur Chennakeshava Temple',
+    label: 'Belur',
     lat: 13.1625,
     lon: 75.8596,
     name: 'Belur, Hassan',
@@ -109,7 +142,7 @@ export const SIMULATED_LOCATIONS = [
   },
   {
     id: 'sim-mysore',
-    label: '👑 Mysore Palace (Amba Vilas)',
+    label: 'Mysuru',
     lat: 12.3052,
     lon: 76.6552,
     name: 'Mysuru City',
@@ -117,7 +150,7 @@ export const SIMULATED_LOCATIONS = [
   },
   {
     id: 'sim-gol-gumbaz',
-    label: '🕌 Gol Gumbaz (Vijayapura)',
+    label: 'Vijayapura',
     lat: 16.8312,
     lon: 75.7363,
     name: 'Vijayapura',
@@ -125,7 +158,7 @@ export const SIMULATED_LOCATIONS = [
   },
   {
     id: 'sim-chennai',
-    label: '🚫 Chennai, Tamil Nadu (Outside Karnataka Test)',
+    label: 'Chennai (outside Karnataka)',
     lat: 13.0827,
     lon: 80.2707,
     name: 'Chennai (Outside Karnataka)',
@@ -133,7 +166,7 @@ export const SIMULATED_LOCATIONS = [
   },
   {
     id: 'sim-mumbai',
-    label: '🚫 Mumbai, Maharashtra (Outside Karnataka Test)',
+    label: 'Mumbai (outside Karnataka)',
     lat: 19.0760,
     lon: 72.8777,
     name: 'Mumbai (Outside Karnataka)',

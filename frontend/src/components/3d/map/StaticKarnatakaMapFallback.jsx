@@ -32,18 +32,18 @@ export default function StaticKarnatakaMapFallback({
     : null;
 
   return (
-    <div className="relative w-full h-[380px] sm:h-[460px] rounded-3xl border border-amber-500/30 bg-gradient-to-b from-[#160f0a] via-[#100a06] to-[#0a0705] p-4 flex items-center justify-center overflow-hidden shadow-2xl">
+    <div className="relative flex h-[380px] w-full items-center justify-center overflow-hidden rounded-sm border border-line bg-paper-2 p-4 sm:h-[460px]">
       {/* Background radial glow */}
       <div 
         aria-hidden="true" 
-        className="absolute inset-0 bg-radial from-amber-500/10 via-transparent to-transparent pointer-events-none" 
+        className="hidden" 
       />
 
-      <svg viewBox="0 0 400 500" className="w-full h-full max-w-md max-h-full drop-shadow-[0_0_20px_rgba(245,158,11,0.2)]">
+      <svg viewBox="0 0 400 500" className="h-full max-h-full w-full max-w-md">
         {/* Animated grid lines in the background */}
         <defs>
           <pattern id="gridPattern" width="20" height="20" patternUnits="userSpaceOnUse">
-            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(245, 158, 11, 0.08)" strokeWidth="0.5" />
+            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(31, 27, 22, 0.06)" strokeWidth="0.5" />
           </pattern>
         </defs>
         <rect width="100%" height="100%" fill="url(#gridPattern)" />
@@ -51,7 +51,7 @@ export default function StaticKarnatakaMapFallback({
         {/* Karnataka Polygon with glowing gold border */}
         <polygon
           points={pointsString}
-          className="fill-amber-950/40 stroke-amber-500/60 transition-all duration-300"
+          className="fill-[#e7dccb] stroke-[#b9a88f]"
           strokeWidth="2.5"
           strokeLinejoin="round"
         />
@@ -63,7 +63,7 @@ export default function StaticKarnatakaMapFallback({
             y1={userPoint[1]}
             x2={nearestPoint[0]}
             y2={nearestPoint[1]}
-            stroke="#fbbf24"
+            stroke="#3f5a3a"
             strokeWidth="1.5"
             strokeDasharray="4 4"
             className="animate-pulse"
@@ -77,17 +77,26 @@ export default function StaticKarnatakaMapFallback({
             <g
               key={m.id}
               onClick={() => onSelectMonument(m)}
-              className="cursor-pointer group"
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onSelectMonument(m);
+                }
+              }}
+              role="button"
+              tabIndex={0}
+              aria-label={`Open ${m.name}`}
+              className="cursor-pointer group focus:outline-none"
             >
               {/* Outer halo */}
-              <circle cx={px} cy={py} r="10" className="fill-amber-500/20 group-hover:fill-amber-400/40 transition-colors" />
+              <circle cx={px} cy={py} r="10" className="fill-[#a3401b]/15 transition-colors group-hover:fill-[#a3401b]/30" />
               {/* Core jewel */}
-              <circle cx={px} cy={py} r="4.5" className="fill-amber-400 stroke-[#18110b] stroke-2" />
+              <circle cx={px} cy={py} r="4.5" className="fill-[#a3401b] stroke-white stroke-2" />
               {/* Label */}
               <text
                 x={px + 8}
                 y={py + 4}
-                className="fill-amber-200 text-[10px] font-heritage font-bold pointer-events-none drop-shadow"
+                className="pointer-events-none fill-[#1f1b16] font-display text-[11px] font-medium"
               >
                 {m.name.split(',')[0]}
               </text>
@@ -98,12 +107,12 @@ export default function StaticKarnatakaMapFallback({
         {/* User Location GPS Marker */}
         {userPoint && (
           <g>
-            <circle cx={userPoint[0]} cy={userPoint[1]} r="12" className="fill-emerald-400/20 animate-ping" />
-            <circle cx={userPoint[0]} cy={userPoint[1]} r="5" className="fill-emerald-400 stroke-[#0a0705] stroke-2" />
+            <circle cx={userPoint[0]} cy={userPoint[1]} r="12" className="fill-[#3f5a3a]/20" />
+            <circle cx={userPoint[0]} cy={userPoint[1]} r="5" className="fill-[#3f5a3a] stroke-white stroke-2" />
             <text
               x={userPoint[0] + 8}
               y={userPoint[1] - 4}
-              className="fill-emerald-300 text-[9px] font-mono font-bold drop-shadow"
+              className="fill-[#3f5a3a] text-[10px] font-semibold"
             >
               Your Location
             </text>
@@ -111,8 +120,8 @@ export default function StaticKarnatakaMapFallback({
         )}
       </svg>
 
-      <div className="absolute bottom-3 right-4 text-[10px] font-mono text-amber-400/60 bg-stone-900/80 px-2 py-0.5 rounded border border-amber-900/40">
-        2D Karnataka Schematic Map
+      <div className="absolute bottom-3 right-4 text-xs text-ink-3">
+        Simplified map
       </div>
     </div>
   );

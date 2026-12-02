@@ -1,0 +1,691 @@
+{
+  "monumentId": "hampi-virupaksha",
+  "title": "Virupaksha Temple",
+  "place": "Hampi, Vijayanagara district",
+  "period": "12th to 16th century, with later repairs",
+  "model": "/models/hampi-virupaksha.glb",
+  "modelBytes": 1928212,
+  "modelStage": "Study model, untextured. Proportions are measured or estimated as noted for each part; sculpture and painting are not modelled.",
+  "overview": "A living Shiva temple on the south bank of the Tungabhadra. The complex runs east to west for about 190 metres: a tall gateway tower, two courts, a pillared hall and the sanctum, with older shrines and a tank on the north side.",
+  "views": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "dir": [
+        0.75,
+        0.55,
+        0.8
+      ]
+    },
+    {
+      "id": "east",
+      "label": "From the bazaar",
+      "position": [
+        205,
+        26,
+        -10
+      ],
+      "target": [
+        84,
+        22,
+        -5.6
+      ]
+    },
+    {
+      "id": "south",
+      "label": "From Hemakuta",
+      "dir": [
+        -0.15,
+        0.4,
+        1
+      ]
+    },
+    {
+      "id": "plan",
+      "label": "Plan",
+      "dir": [
+        0,
+        1,
+        0.0001
+      ]
+    }
+  ],
+  "sources": {
+    "longhurst-1917": {
+      "title": "A. H. Longhurst, Hampi Ruins Described and Illustrated (1917)",
+      "url": "https://archive.org/details/HampiRuins"
+    },
+    "haak-religions": {
+      "title": "Haak, Religions 13(6):569 (2022)",
+      "url": "https://www.mdpi.com/2077-1444/13/6/569"
+    },
+    "haak-histories": {
+      "title": "Haak, Histories 2(3):23 (2022)",
+      "url": "https://www.mdpi.com/2409-9252/2/3/23"
+    },
+    "fritz-michell-2012": {
+      "title": "J. M. Fritz and G. Michell, 'Living Heritage at Risk', Archaeology (Nov/Dec 2012)",
+      "url": "https://archaeology.org/issues/november-december-2012/letters-from/india-living-heritage-at-risk/"
+    },
+    "vam-greenlaw": {
+      "title": "Victoria and Albert Museum, record for A. J. Greenlaw's 1856 photograph of the temple",
+      "url": "https://collections.vam.ac.uk/item/O140030/hampi-vijayanagar-bellary-district-virupaksha-photograph-greenlaw-alexander-john/"
+    },
+    "gac": {
+      "title": "Google Arts & Culture, Virupaksha Temple (Archaeological Survey of India)",
+      "url": "https://artsandculture.google.com/story/PwVB2aUlJBbNLA"
+    },
+    "wikipedia-hampi": {
+      "title": "Wikipedia, 'Hampi' (citing Fritz & Michell 2016, Verghese 2002 and Michell)",
+      "url": "https://en.wikipedia.org/wiki/Hampi"
+    },
+    "wikipedia-temple": {
+      "title": "Wikipedia, 'Virupaksha Temple, Hampi'",
+      "url": "https://en.wikipedia.org/wiki/Virupaksha_Temple,_Hampi"
+    },
+    "hampi-in": {
+      "title": "hampi.in visitor guide (not a scholarly source)",
+      "url": "https://hampi.in/virupaksha-temple"
+    },
+    "osm": {
+      "title": "OpenStreetMap contributors, building outlines (ODbL)",
+      "url": "https://www.openstreetmap.org/way/84012652"
+    },
+    "commons": {
+      "title": "Photographs on Wikimedia Commons, used to estimate proportions",
+      "url": "https://commons.wikimedia.org/wiki/Category:Virupaksha_Temple"
+    }
+  },
+  "components": [
+    {
+      "id": "east-gopuram",
+      "name": "East gopuram",
+      "kind": "Gateway tower",
+      "period": "15th or 16th century (disputed); repaired 1837",
+      "style": "Vijayanagara. Stone base, brick and stucco above.",
+      "summary": "The main gateway from the bazaar street. At about 50 metres and nine storeys it is the tallest structure in the complex.",
+      "description": "The two lowest storeys are stone. Above them rise seven diminishing storeys of brick finished in stucco, under a barrel-vaulted roof with horseshoe gable ends. A passage runs through the base on the temple's axis. Each storey is ringed by a parapet of miniature shrines, which gives the tower its serrated outline.",
+      "significance": "Who built it, and when, is not settled. Longhurst and Wikipedia attribute it to Krishnadevaraya. The V&A dates it 'no earlier than 1510'. Google Arts & Culture gives 1442. A popular attribution to Proluganti Tippa, an officer of Devaraya II (1422 to 1446), could not be traced to a scholarly source.",
+      "construction": "Longhurst records a repair in 1837. The stucco is repainted regularly, so the surface seen today is recent.",
+      "facts": [
+        "Sources give its height as 49 m, 50 m, 52 m and 52.6 m. This model uses 50 m.",
+        "The V&A record describes ten receding storeys, not nine.",
+        "An inverted image of this tower is cast on a wall inside the temple. See the pinhole chamber."
+      ],
+      "fabricStatus": "restored",
+      "modelBasis": "measured",
+      "modelNote": "Footprint 18 by 25 m from OpenStreetMap. Height from published figures. Storey heights, taper and the crown are estimated from photographs. The number of ridge finials is schematic.",
+      "images": [
+        {
+          "file": "Virupaksha Temple Front, Hampi.jpg",
+          "caption": "The tower from below",
+          "author": "V Adithya Kamath",
+          "licence": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Virupaksha_Temple_Front,_Hampi.jpg",
+          "width": 4928,
+          "height": 3264
+        },
+        {
+          "file": "Virupaksha Temple all Gopuras, Hampi.jpg",
+          "caption": "The east gopuram behind the smaller inner gopuram",
+          "author": "V Adithya Kamath",
+          "licence": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Virupaksha_Temple_all_Gopuras,_Hampi.jpg",
+          "width": 4928,
+          "height": 3264
+        }
+      ],
+      "sources": [
+        "longhurst-1917",
+        "vam-greenlaw",
+        "gac",
+        "wikipedia-temple",
+        "hampi-in",
+        "osm",
+        "commons"
+      ],
+      "viewDir": [
+        1.0,
+        0.32,
+        0.55
+      ]
+    },
+    {
+      "id": "outer-courtyard",
+      "name": "Outer courtyard",
+      "kind": "Court",
+      "period": "Vijayanagara period",
+      "style": "Walled court",
+      "summary": "The first and larger court, entered through the east gopuram. It is about 65 metres long on the axis.",
+      "description": "A visitor guide lists what stands here: the hundred-column hall in the south-west corner, a marriage hall (kalyana mandapa) in the far corner, the kitchen projecting from the south wall, a well and a triple-headed Nandi.",
+      "significance": "",
+      "construction": "",
+      "facts": [
+        "The whole enclosure measures about 190 by 97 m on OpenStreetMap.",
+        "The temple's axis lies 4.8 degrees off true east to west."
+      ],
+      "fabricStatus": "original",
+      "modelBasis": "measured",
+      "modelNote": "Walls follow the OpenStreetMap outline. Their 7 m height is estimated from photographs. The marriage hall's position is inferred. The well and the Nandi are not modelled.",
+      "images": [
+        {
+          "file": "Complex of Virupaksha Temple, Hampi (04).jpg",
+          "caption": "The complex from Hemakuta hill",
+          "author": "iMahesh",
+          "licence": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Complex_of_Virupaksha_Temple,_Hampi_(04).jpg",
+          "width": 6000,
+          "height": 3375
+        }
+      ],
+      "sources": [
+        "hampi-in",
+        "osm",
+        "commons"
+      ],
+      "viewDir": [
+        0.5,
+        0.75,
+        0.6
+      ],
+      "anchor": [
+        45,
+        2.5,
+        1.8
+      ]
+    },
+    {
+      "id": "hundred-column-hall",
+      "name": "Hundred-column hall",
+      "kind": "Pillared hall",
+      "period": "16th century (weakly sourced)",
+      "style": "Vijayanagara open hall",
+      "summary": "An open pillared hall on a moulded plinth in the south-west corner of the outer court.",
+      "description": "Photographs show a flat stone roof with a sloping eave, carried on composite pillars in which square blocks alternate with faceted sections.",
+      "significance": "No scholarly source was found for its date. One travel blog attributes it to Krishnadevaraya.",
+      "construction": "",
+      "facts": [
+        "Footprint about 33 by 19 m on OpenStreetMap."
+      ],
+      "fabricStatus": "uncertain",
+      "modelBasis": "measured",
+      "modelNote": "Footprint from OpenStreetMap. The pillar grid (12 by 8, plus four in the porch) is arranged to total one hundred. It is not surveyed.",
+      "images": [
+        {
+          "file": "100-columned Hall.jpg",
+          "caption": "The hall from the outer court",
+          "author": "Honeycake26",
+          "licence": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:100-columned_Hall.jpg",
+          "width": 4096,
+          "height": 3072
+        }
+      ],
+      "sources": [
+        "osm",
+        "commons"
+      ],
+      "viewDir": [
+        0.55,
+        0.5,
+        -0.75
+      ]
+    },
+    {
+      "id": "kitchen",
+      "name": "Kitchen and water channel",
+      "kind": "Service building",
+      "period": "Vijayanagara period, undated",
+      "style": "",
+      "summary": "The temple kitchen, which projects from the south wall of the outer court.",
+      "description": "Sources describe a channel cut into the rock floor that carries river water through the kitchen.",
+      "significance": "",
+      "construction": "",
+      "facts": [],
+      "fabricStatus": "original",
+      "modelBasis": "inferred",
+      "modelNote": "Only the outline is known, from the OpenStreetMap wall line. The block is massing only and the channel's position is inferred.",
+      "images": [],
+      "sources": [
+        "wikipedia-hampi",
+        "hampi-in",
+        "osm"
+      ],
+      "viewDir": [
+        0.3,
+        0.6,
+        0.75
+      ]
+    },
+    {
+      "id": "inner-gopuram",
+      "name": "Inner gopuram",
+      "kind": "Gateway tower",
+      "period": "1510",
+      "style": "Vijayanagara. Three storeys.",
+      "summary": "The gateway between the outer and inner courts, also called the Raya gopuram. Krishnadevaraya built it in 1510.",
+      "description": "Much smaller than the east tower. Photographs show a whitewashed stone base with a single-storey range on either side.",
+      "significance": "It belongs to the same campaign as the ranga mandapa, which Longhurst dates to 1509 to 1510 and connects with Krishnadevaraya's coronation.",
+      "construction": "",
+      "facts": [
+        "Footprint about 7.5 by 10.2 m on OpenStreetMap.",
+        "No published height was found. About 17 m is estimated from photographs."
+      ],
+      "fabricStatus": "original",
+      "modelBasis": "measured",
+      "modelNote": "Footprint from OpenStreetMap. Height and storey proportions are estimated from photographs.",
+      "images": [
+        {
+          "file": "Inner Eastern three storied Gopuram with Virupaksha temple in the background at Hampi.jpg",
+          "caption": "From the outer court",
+          "author": "Amitabha Gupta",
+          "licence": "CC BY 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Inner_Eastern_three_storied_Gopuram_with_Virupaksha_temple_in_the_background_at_Hampi.jpg",
+          "width": 3648,
+          "height": 2736
+        }
+      ],
+      "sources": [
+        "longhurst-1917",
+        "wikipedia-hampi",
+        "hampi-in",
+        "osm",
+        "commons"
+      ],
+      "viewDir": [
+        1.0,
+        0.45,
+        0.5
+      ]
+    },
+    {
+      "id": "inner-courtyard",
+      "name": "Inner courtyard and cloister",
+      "kind": "Court",
+      "period": "In place by about 1520",
+      "style": "Paved court with pillared verandahs",
+      "summary": "The paved court around the main temple, lined with pillared verandahs.",
+      "description": "Photographs show the verandahs with sloping eaves and stucco parapets.",
+      "significance": "Longhurst cites the Portuguese visitor Domingo Paes, who came about 1520 and described pillared verandahs here.",
+      "construction": "",
+      "facts": [],
+      "fabricStatus": "original",
+      "modelBasis": "measured",
+      "modelNote": "Walls follow the OpenStreetMap outline. Cloister depth and pillar spacing are schematic. The small shrine behind the sanctum uses its OpenStreetMap footprint, 8.4 m square.",
+      "images": [
+        {
+          "file": "Ornate pillared mantapa at the Virupaksha temple in Hampi.jpg",
+          "caption": "A pillared verandah with its stucco parapet",
+          "author": "Dineshkannambadi",
+          "licence": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Ornate_pillared_mantapa_at_the_Virupaksha_temple_in_Hampi.jpg",
+          "width": 1168,
+          "height": 1776
+        }
+      ],
+      "sources": [
+        "longhurst-1917",
+        "osm",
+        "commons"
+      ],
+      "viewDir": [
+        0.2,
+        0.85,
+        0.5
+      ]
+    },
+    {
+      "id": "nandi-pavilion",
+      "name": "Nandi pavilion, flagstaff and lamp pillar",
+      "kind": "Court furniture",
+      "period": "Undated",
+      "style": "",
+      "summary": "The ritual furniture on the axis in front of the main temple: a lamp pillar, an altar, a flagstaff and a pavilion for Nandi.",
+      "description": "Photographs show the pavilion and the masonry around it whitewashed.",
+      "significance": "",
+      "construction": "",
+      "facts": [],
+      "fabricStatus": "original",
+      "modelBasis": "inferred",
+      "modelNote": "All four are recorded in the inner court. Their order and spacing along the axis are inferred, guided by photographs.",
+      "images": [
+        {
+          "file": "Virupaksha - Inner Court.jpg",
+          "caption": "The flagstaff and pavilion, with the cloister behind",
+          "author": "Ingo Mehling",
+          "licence": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Virupaksha_-_Inner_Court.jpg",
+          "width": 4741,
+          "height": 7140
+        }
+      ],
+      "sources": [
+        "wikipedia-temple",
+        "hampi-in",
+        "commons"
+      ],
+      "viewDir": [
+        0.7,
+        0.5,
+        0.7
+      ]
+    },
+    {
+      "id": "ranga-mandapa",
+      "name": "Ranga mandapa",
+      "kind": "Pillared hall",
+      "period": "1509 to 1510",
+      "style": "Vijayanagara open hall",
+      "summary": "The open pillared hall in front of the sanctum. Krishnadevaraya added it in 1509 to 1510 to mark his coronation.",
+      "description": "Visitor sources count five aisles and 38 pillars. Wikipedia, citing Fritz and Michell, describes a square hall with an extension of 'two fused squares and sixteen piers'. Longhurst notes piers carved with yali, a mythical lion. Photographs show a high moulded plinth with central steps, a deep sloping eave, and a roof parapet of stucco figures in arched niches.",
+      "significance": "It is the best-dated part of the temple and the reason the inner gopuram was built in the same year.",
+      "construction": "",
+      "facts": [],
+      "fabricStatus": "original",
+      "modelBasis": "measured",
+      "modelNote": "Footprint from OpenStreetMap, as part of the 25.8 by 15.7 m temple block. The 38 pillars are set out as a 6 by 7 grid less the central four, because the real arrangement was not available. Carving is not modelled.",
+      "images": [
+        {
+          "file": "Inside of Virupaksha Temple housing the main city deity.jpg",
+          "caption": "The east front of the hall",
+          "author": "Albert Paul",
+          "licence": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Inside_of_Virupaksha_Temple_housing_the_main_city_deity.jpg",
+          "width": 5751,
+          "height": 3839
+        }
+      ],
+      "sources": [
+        "longhurst-1917",
+        "wikipedia-hampi",
+        "hampi-in",
+        "osm",
+        "commons"
+      ],
+      "viewDir": [
+        1.0,
+        0.5,
+        0.45
+      ],
+      "anchor": [
+        -37.2,
+        6.4,
+        -16.45
+      ]
+    },
+    {
+      "id": "ceiling-paintings",
+      "name": "Ceiling paintings",
+      "kind": "Painting",
+      "period": "Disputed",
+      "style": "",
+      "summary": "Painted panels on the ceiling of the ranga mandapa, showing scenes from Hindu mythology.",
+      "description": "",
+      "significance": "Their date is disputed. Wikipedia's article on the temple gives the 14th and 16th centuries. Wikipedia's article on Hampi reports George Michell's view that they are a 19th-century renovation.",
+      "construction": "",
+      "facts": [],
+      "fabricStatus": "restored",
+      "modelBasis": "inferred",
+      "modelNote": "The paintings are inside and are not modelled. The highlighted roof panel marks the bay they are under.",
+      "images": [
+        {
+          "file": "Virupaksha - Mandapa Ceiling.jpg",
+          "caption": "The painted ceiling",
+          "author": "Ingo Mehling",
+          "licence": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Virupaksha_-_Mandapa_Ceiling.jpg",
+          "width": 6658,
+          "height": 4402
+        }
+      ],
+      "sources": [
+        "wikipedia-temple",
+        "wikipedia-hampi"
+      ],
+      "viewDir": [
+        0.4,
+        0.85,
+        0.35
+      ]
+    },
+    {
+      "id": "sanctum",
+      "name": "Sanctum and tower",
+      "kind": "Shrine",
+      "period": "12th-century core, enveloped later",
+      "style": "Dravida",
+      "summary": "The innermost shrine of Virupaksha, a form of Shiva, with the tower above it.",
+      "description": "Wikipedia lists a sanctum, three antechambers, a pillared hall and an open pillared hall. A visitor guide describes the linga as a mukha-linga, one with a face.",
+      "significance": "Haak dates the core to between 1100 and 1250 and notes that later building makes the original fabric hard to isolate. The earliest inscription naming the cult site is dated 1199.",
+      "construction": "",
+      "facts": [
+        "Only priests enter the sanctum."
+      ],
+      "fabricStatus": "original",
+      "modelBasis": "measured",
+      "modelNote": "Exterior massing only, on the OpenStreetMap footprint. The interior is not modelled: it is closed to visitors and no reference was found. The tower's height, about 16 m, is estimated from photographs.",
+      "images": [
+        {
+          "file": "Virupaksha - Main Shrine - Roof - 1.jpg",
+          "caption": "Stucco figures on the roof of the main shrine",
+          "author": "Ingo Mehling",
+          "licence": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Virupaksha_-_Main_Shrine_-_Roof_-_1.jpg",
+          "width": 7008,
+          "height": 4672
+        }
+      ],
+      "sources": [
+        "haak-religions",
+        "wikipedia-temple",
+        "hampi-in",
+        "osm",
+        "commons"
+      ],
+      "viewDir": [
+        -0.6,
+        0.6,
+        0.7
+      ]
+    },
+    {
+      "id": "north-shrines",
+      "name": "Pampa and Bhuvaneshvari shrines",
+      "kind": "Shrines",
+      "period": "Older than the Vijayanagara buildings",
+      "style": "Chalukyan doorway and pillars",
+      "summary": "Two goddess shrines north of the main temple, older than the buildings around them.",
+      "description": "Photographs of the interior show lathe-turned stone pillars of a kind earlier than the rest of the temple.",
+      "significance": "Haak dates the Pampa shrine to about 800 and places the inscription of 1199 here. Longhurst describes the doorway and pillars of the Bhuvaneshvari shrine as Chalukyan work of the 11th to 12th century.",
+      "construction": "",
+      "facts": [],
+      "fabricStatus": "original",
+      "modelBasis": "inferred",
+      "modelNote": "Footprint 22.4 by 11.6 m from OpenStreetMap, where the building is tagged 'Vara Durgadevi Temple'. Identifying it with these two shrines rests on written descriptions that place them north of the main temple. The massing is schematic.",
+      "images": [
+        {
+          "file": "Mantapa in Pampa Devi-Bhuvaneshwari shrine within the Virupaksha temple complex at Hampi.JPG",
+          "caption": "Lathe-turned pillars inside the shrine",
+          "author": "Dineshkannambadi",
+          "licence": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Mantapa_in_Pampa_Devi-Bhuvaneshwari_shrine_within_the_Virupaksha_temple_complex_at_Hampi.JPG",
+          "width": 5184,
+          "height": 3456
+        }
+      ],
+      "sources": [
+        "haak-religions",
+        "longhurst-1917",
+        "hampi-in",
+        "osm"
+      ],
+      "viewDir": [
+        0.3,
+        0.6,
+        0.8
+      ]
+    },
+    {
+      "id": "pinhole-chamber",
+      "name": "Pinhole chamber",
+      "kind": "Chamber",
+      "period": "Undated",
+      "style": "",
+      "summary": "A dark room near the rear exit where a small opening casts an inverted image of the east gopuram on the wall.",
+      "description": "",
+      "significance": "",
+      "construction": "",
+      "facts": [],
+      "fabricStatus": "original",
+      "modelBasis": "inferred",
+      "modelNote": "Position inferred. The sources say only that it is near the rear exit.",
+      "images": [
+        {
+          "file": "Pin hole image Sree Virupaksha temple Hampi.jpg",
+          "caption": "The inverted image of the tower",
+          "author": "Rama Warrier",
+          "licence": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Pin_hole_image_Sree_Virupaksha_temple_Hampi.jpg",
+          "width": 3024,
+          "height": 4032
+        }
+      ],
+      "sources": [
+        "hampi-in"
+      ],
+      "viewDir": [
+        -0.8,
+        0.5,
+        -0.4
+      ]
+    },
+    {
+      "id": "north-gopuram",
+      "name": "North gopuram",
+      "kind": "Gateway tower",
+      "period": "16th century; tower restored in the early 19th century",
+      "style": "Vijayanagara",
+      "summary": "The gateway in the north wall, also called the Kanakagiri gopuram. It leads to the Manmatha tank and the river.",
+      "description": "",
+      "significance": "Sources attribute it either to Krishnadevaraya or to a chief of Kanakagiri.",
+      "construction": "The tower was restored in the early 19th century.",
+      "facts": [],
+      "fabricStatus": "restored",
+      "modelBasis": "photo",
+      "modelNote": "Position from the OpenStreetMap wall outline. The mapped footprint, about 6 m, is smaller than the tower appears in photographs, so the base (9 by 8 m), the five storeys and the 24 m height are estimated from photographs.",
+      "images": [
+        {
+          "file": "Virupaksha - Kanakagiri Gopuram.jpg",
+          "caption": "The tower above the cloister roof",
+          "author": "Ingo Mehling",
+          "licence": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Virupaksha_-_Kanakagiri_Gopuram.jpg",
+          "width": 4672,
+          "height": 7008
+        }
+      ],
+      "sources": [
+        "longhurst-1917",
+        "wikipedia-hampi",
+        "osm",
+        "commons"
+      ],
+      "viewDir": [
+        0.35,
+        0.4,
+        -1.0
+      ]
+    },
+    {
+      "id": "manmatha-tank",
+      "name": "Manmatha tank",
+      "kind": "Tank",
+      "period": "A pool from about the 9th century, formalised later",
+      "style": "Stepped tank",
+      "summary": "The stepped temple tank beyond the north gopuram, with shrines on its west side.",
+      "description": "",
+      "significance": "Haak describes a natural pool of about 800 to 900 that was given its built form under the Sangama kings, and records Durga and Vishnu shrines on its west side.",
+      "construction": "",
+      "facts": [
+        "About 57 by 37 m on OpenStreetMap. Haak gives 50 by 37 m."
+      ],
+      "fabricStatus": "original",
+      "modelBasis": "measured",
+      "modelNote": "Outline from OpenStreetMap. The steps and the two shrines are schematic.",
+      "images": [
+        {
+          "file": "MANMATHA TANK, VIRUPAKSHA TEMPLE.jpg",
+          "caption": "The tank, with the east gopuram reflected",
+          "author": "JAGANNATH MAHAPRABHU 2006",
+          "licence": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:MANMATHA_TANK,_VIRUPAKSHA_TEMPLE.jpg",
+          "width": 1920,
+          "height": 2560
+        },
+        {
+          "file": "Virupaksha - Shrines at Tank - 1.jpg",
+          "caption": "A shrine beside the tank",
+          "author": "Ingo Mehling",
+          "licence": "CC BY-SA 4.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Virupaksha_-_Shrines_at_Tank_-_1.jpg",
+          "width": 6746,
+          "height": 4214
+        }
+      ],
+      "sources": [
+        "haak-religions",
+        "haak-histories",
+        "osm"
+      ],
+      "viewDir": [
+        0.2,
+        0.7,
+        -0.75
+      ]
+    },
+    {
+      "id": "bazaar",
+      "name": "Bazaar street",
+      "kind": "Street",
+      "period": "14th to 16th century",
+      "style": "Granite colonnades, partly two-storeyed",
+      "summary": "The colonnaded street that runs east from the gopuram towards a monolithic Nandi.",
+      "description": "",
+      "significance": "Fritz and Michell report that the colonnades were damaged when the street was cleared in 2011 to 2012.",
+      "construction": "",
+      "facts": [
+        "Length: about 800 yards (Longhurst), 732 m, or 750 m (Verghese, via Wikipedia).",
+        "Width is disputed: about 35 yards in Longhurst, 10.6 m elsewhere."
+      ],
+      "fabricStatus": "damaged",
+      "modelBasis": "inferred",
+      "modelNote": "Only the first 130 m are modelled, as context, at a street width of 30 m. Pillar spacing is schematic.",
+      "images": [
+        {
+          "file": "Ariel view of the hampi bazzar..jpg",
+          "caption": "The street from above",
+          "author": "Srikar.agnihotram",
+          "licence": "CC BY-SA 3.0",
+          "page": "https://commons.wikimedia.org/wiki/File:Ariel_view_of_the_hampi_bazzar..jpg",
+          "width": 4245,
+          "height": 2809
+        }
+      ],
+      "sources": [
+        "longhurst-1917",
+        "fritz-michell-2012",
+        "wikipedia-hampi"
+      ],
+      "viewDir": [
+        0.9,
+        0.5,
+        0.6
+      ],
+      "anchor": [
+        150.5,
+        8,
+        0.3
+      ]
+    }
+  ]
+}

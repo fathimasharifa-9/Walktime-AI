@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { isInsideKarnataka, SIMULATED_LOCATIONS } from '../utils/geoUtils';
 
 /**
@@ -8,10 +8,15 @@ import { isInsideKarnataka, SIMULATED_LOCATIONS } from '../utils/geoUtils';
  * Handles permission denied, timeout, and positioning errors with friendly messages.
  * Note: Geolocation API functions securely on http://localhost without requiring HTTPS.
  */
+const HAMPI_FALLBACK = { latitude: 15.3350, longitude: 76.4600 };
+
 export function useGeolocation() {
+  // Incremented on every location change; GPS callbacks from an older request
+  // are ignored so they can't overwrite a simulation the user picked meanwhile.
+  const requestIdRef = useRef(0);
   const [selectedSimId, setSelectedSimId] = useState('real-gps'); // Default to real browser GPS first
-  const [coords, setCoords] = useState({ latitude: 15.3350, longitude: 76.4600 });
-  const [locationName, setLocationName] = useState('Acquiring Real Device GPS...');
+  const [coords, setCoords] = useState(HAMPI_FALLBACK);
+  const [locationName, setLocationName] = useState('your location');
   const [isSimulated, setIsSimulated] = useState(false);
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -19,39 +24,42 @@ export function useGeolocation() {
   // Function to switch to real browser GPS
   const requestRealGPS = useCallback(() => {
     if (!navigator.geolocation) {
-      setError('Geolocation is not supported by your browser. Using simulated Hampi location.');
+      setError('Your browser can’t share location, so distances are shown from Hampi.');
       setSelectedSimId('sim-hampi');
-      setCoords({ latitude: 15.3350, longitude: 76.4600 });
-      setLocationName('Hampi, Vijayanagara (Fallback)');
+      setCoords(HAMPI_FALLBACK);
+      setLocationName('Hampi (sample location)');
       setIsSimulated(true);
       setIsLoading(false);
       return;
     }
 
+    const requestId = ++requestIdRef.current;
     setIsLoading(true);
     setError(null);
 
     navigator.geolocation.getCurrentPosition(
       (position) => {
+        if (requestId !== requestIdRef.current) return;
         const { latitude, longitude } = position.coords;
         setCoords({ latitude, longitude });
-        setLocationName('Your Device GPS');
+        setLocationName('your location');
         setIsSimulated(false);
         setSelectedSimId('real-gps');
         setIsLoading(false);
       },
       (err) => {
+        if (requestId !== requestIdRef.current) return;
         setIsLoading(false);
         let message = 'Unable to retrieve your location.';
         switch (err.code) {
           case err.PERMISSION_DENIED:
-            message = 'GPS permission was denied by your browser. Switched to fallback simulated location (Hampi).';
+            message = 'Location access was blocked, so distances are shown from Hampi. Allow location in your browser to use your real position.';
             break;
           case err.POSITION_UNAVAILABLE:
-            message = 'GPS signal is currently unavailable on your device. Switched to fallback simulated location (Hampi).';
+            message = 'Your location isn’t available right now, so distances are shown from Hampi.';
             break;
           case err.TIMEOUT:
-            message = 'GPS request timed out. Switched to fallback simulated location (Hampi).';
+            message = 'Finding your location took too long, so distances are shown from Hampi.';
             break;
           default:
             message = err.message || message;
@@ -59,8 +67,8 @@ export function useGeolocation() {
         setError(message);
         // Fall back to simulated Hampi so the user is not left stranded
         setSelectedSimId('sim-hampi');
-        setCoords({ latitude: 15.3350, longitude: 76.4600 });
-        setLocationName('Hampi, Vijayanagara (Fallback)');
+        setCoords(HAMPI_FALLBACK);
+        setLocationName('Hampi (sample location)');
         setIsSimulated(true);
       },
       {
@@ -74,6 +82,8 @@ export function useGeolocation() {
   // Request browser GPS immediately on initial mount
   useEffect(() => {
     requestRealGPS();
+    // Invalidate the pending request on unmount (and on StrictMode's re-mount).
+    return () => { requestIdRef.current++; };
   }, [requestRealGPS]);
 
   // Function to switch between simulated locations or trigger real GPS
@@ -87,6 +97,7 @@ export function useGeolocation() {
 
     const target = SIMULATED_LOCATIONS.find((loc) => loc.id === simId);
     if (target) {
+      requestIdRef.current++;
       setSelectedSimId(target.id);
       setCoords({ latitude: target.lat, longitude: target.lon });
       setLocationName(target.name);

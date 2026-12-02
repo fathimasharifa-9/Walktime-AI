@@ -5,27 +5,31 @@ import * as THREE from 'three';
 /**
  * Camera spline trajectory visiting all five sovereign sanctuaries
  */
+// Each stop stands back from (in front of and above) its vignette so the whole
+// monument is framed; vignette positions are set in LandingScene.jsx. Earlier
+// stops sat at each vignette's centre, putting the camera inside the geometry
+// (the flat red screens at Badami and Mysore).
 export const JOURNEY_CURVE_POINTS = [
   new THREE.Vector3(0, 1.2, 8.4),     // 0.00: 1. Hampi (Sacred Tungabhadra)
-  new THREE.Vector3(6, 2.0, 1.5),     // Waypoint
-  new THREE.Vector3(12, 2.2, -6.5),   // 0.25: 2. Badami (Red Sandstone Cliffs)
-  new THREE.Vector3(8, 2.0, -14.0),   // Waypoint
-  new THREE.Vector3(4, 1.8, -17.5),   // 0.50: 3. Belur (Star Temple)
-  new THREE.Vector3(-2, 2.5, -23.0),  // Waypoint
-  new THREE.Vector3(-8, 2.8, -26.5),  // 0.75: 4. Mysore Palace (Night Lights)
-  new THREE.Vector3(-4, 3.0, -34.0),  // Waypoint
-  new THREE.Vector3(0, 3.2, -37.5),   // 1.00: 5. Gol Gumbaz (Whispering Dome)
+  new THREE.Vector3(6, 2.2, 8.0),     // Waypoint
+  new THREE.Vector3(12, 2.8, 6.5),    // 0.25: 2. Badami (Red Sandstone Cliffs)
+  new THREE.Vector3(7, 3.2, -1.5),    // Waypoint
+  new THREE.Vector3(2, 3.5, -8.5),    // 0.50: 3. Belur (Star Temple)
+  new THREE.Vector3(-4, 3.2, -11.0),  // Waypoint
+  new THREE.Vector3(-8, 3.0, -14.0),  // 0.75: 4. Mysore Palace (Night Lights)
+  new THREE.Vector3(-2, 3.6, -19.0),  // Waypoint
+  new THREE.Vector3(2, 4.0, -24.0),   // 1.00: 5. Gol Gumbaz (Whispering Dome)
 ];
 
 /**
- * Focused lookAt targets for each architectural marvel
+ * Focused lookAt targets for each architectural marvel (vignette centres, mid-height)
  */
 const MONUMENT_FOCUS_TARGETS = [
   { t: 0.00, pos: new THREE.Vector3(0, 0.4, -4.0) },
-  { t: 0.25, pos: new THREE.Vector3(12, -1.0, -6.5) },
-  { t: 0.50, pos: new THREE.Vector3(4, -1.0, -17.5) },
-  { t: 0.75, pos: new THREE.Vector3(-8, -0.6, -26.5) },
-  { t: 1.00, pos: new THREE.Vector3(0, 0.2, -37.5) },
+  { t: 0.25, pos: new THREE.Vector3(12, 0.5, -6.5) },
+  { t: 0.50, pos: new THREE.Vector3(4, 0.0, -17.5) },
+  { t: 0.75, pos: new THREE.Vector3(-8, 1.0, -26.5) },
+  { t: 1.00, pos: new THREE.Vector3(0, 2.0, -37.5) },
 ];
 
 function getInterpolatedLookTarget(offset) {

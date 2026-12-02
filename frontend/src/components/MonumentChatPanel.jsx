@@ -1,10 +1,25 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { apiUrl } from '../api';
+
+// Minimal, XSS-safe rendering of the **bold** and *italic* markdown the
+// historian replies use (no dangerouslySetInnerHTML, no extra dependency).
+function renderInlineMarkdown(text) {
+  return text.split(/(\*\*[^*]+\*\*|\*[^*\n]+\*)/g).map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return <strong key={i} className="font-semibold">{part.slice(2, -2)}</strong>;
+    }
+    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+      return <em key={i}>{part.slice(1, -1)}</em>;
+    }
+    return part;
+  });
+}
 
 /**
  * MonumentChatPanel Component
  * 
  * Interactive AI Historical Chatbot embedded within the MonumentDetailModal.
- * Calls the FastAPI backend at http://127.0.0.1:8000/api/chat.
+ * Calls the FastAPI backend at the backend /api/chat endpoint.
  * 
  * Features:
  * - Conversational context grounded in the active monument
@@ -13,29 +28,40 @@ import React, { useState, useRef, useEffect } from 'react';
  * - Error display with friendly recovery tips
  * - Auto-scroll to latest response
  */
-export default function MonumentChatPanel({ monument }) {
+export default function MonumentChatPanel({ monument, component = null }) {
+  const subject = component ? component.name : monument.name.split(',')[0];
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
-      content: `Namaskara! I am your WalkTime Historian. Ask me anything about the history, architecture, or legends of ${monument.name}.`,
+      content: component
+        ? 'Ask about this part of the temple: its history, what the sources disagree on, or how it was modelled.'
+        : `Namaskara. Ask me anything about the history, architecture or legends of ${subject}.`,
     },
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
   const chatBottomRef = useRef(null);
+  // In-flight request; aborted on Clear Chat or unmount so a late reply can't
+  // land in a new conversation or another monument's panel.
+  const abortRef = useRef(null);
+  useEffect(() => () => abortRef.current?.abort(), []);
 
   // Auto-scroll to the bottom of the chat list
   useEffect(() => {
-    chatBottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+    // Scroll only the message log, never the surrounding dialog/page.
+    const log = chatBottomRef.current?.parentElement;
+    if (log) log.scrollTop = log.scrollHeight;
   }, [messages, isLoading]);
 
   // Suggested prompts
-  const quickPrompts = [
-    `Who commissioned ${monument.name.split(',')[0]}?`,
-    'What architectural style was used here?',
-    'Share a lesser-known legend about this place.',
-  ];
+  const quickPrompts = component
+    ? ['Who built this, and when?', 'What does it look like?', 'How accurate is the model here?']
+    : [
+        `Who commissioned ${subject}?`,
+        'What architectural style was used here?',
+        'Share a lesser-known legend about this place.',
+      ];
 
   const handleSendMessage = async (textToSend) => {
     const userText = (textToSend || input).trim();
@@ -48,6 +74,8 @@ export default function MonumentChatPanel({ monument }) {
     const updatedMessages = [...messages, { role: 'user', content: userText }];
     setMessages(updatedMessages);
     setIsLoading(true);
+    const controller = new AbortController();
+    abortRef.current = controller;
 
     try {
       // Build conversation history (excluding the first welcome message)
@@ -56,14 +84,16 @@ export default function MonumentChatPanel({ monument }) {
         content: msg.content,
       }));
 
-      const response = await fetch('http://127.0.0.1:8000/api/chat', {
+      const response = await fetch(apiUrl('/api/chat'), {
         method: 'POST',
+        signal: controller.signal,
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
           message: userText,
           monumentId: monument.id,
+          componentId: component?.id,
           history: historyPayload,
         }),
       });
@@ -81,153 +111,111 @@ export default function MonumentChatPanel({ monument }) {
         { role: 'assistant', content: data.reply },
       ]);
     } catch (err) {
+      if (err.name === 'AbortError') return;
       console.error('Chat error:', err);
       setError(
         err.message.includes('Failed to fetch')
-          ? 'Cannot connect to backend server at http://127.0.0.1:8000. Ensure the FastAPI backend is running.'
+          ? 'Cannot connect to the backend server. Ensure the FastAPI backend is running.'
           : err.message
       );
     } finally {
-      setIsLoading(false);
+      if (abortRef.current === controller) {
+        abortRef.current = null;
+        setIsLoading(false);
+      }
     }
   };
 
-  const handleKeyDown = (e) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      handleSendMessage();
-    }
+
+  const clearChat = () => {
+    abortRef.current?.abort();
+    setIsLoading(false);
+    setError(null);
+    setMessages([{ role: 'assistant', content: `Ask me anything about ${subject}.` }]);
   };
 
   return (
-    <div className="rounded-2xl border border-amber-500/30 bg-gradient-to-b from-[#160f0a] via-[#100a06] to-[#0a0705] p-4 sm:p-6 shadow-xl space-y-4">
-      {/* Panel Header */}
-      <div className="flex items-center justify-between pb-3 border-b border-amber-900/40">
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-300 text-base">
-            📜
-          </div>
-          <div>
-            <h4 className="text-sm sm:text-base font-bold font-heritage text-amber-200">
-              Ask the Historian
-            </h4>
-            <p className="text-[11px] text-amber-400/60 font-mono">
-              Powered by Google Gemini &bull; Karnataka Heritage Exclusive
-            </p>
-          </div>
+    <section aria-labelledby="chat-heading" className="rounded-sm border border-line bg-paper">
+      <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4">
+        <div>
+          <h3 id="chat-heading" className="text-xl font-medium">Ask the historian</h3>
+          <p className="text-xs text-ink-3">AI answers, focused on Karnataka's heritage. Check anything important.</p>
         </div>
-
-        <button
-          type="button"
-          onClick={() =>
-            setMessages([
-              {
-                role: 'assistant',
-                content: `Greetings! Ask me anything about ${monument.name}.`,
-              },
-            ])
-          }
-          className="text-[11px] text-stone-400 hover:text-amber-300 transition-colors px-2.5 py-1 rounded-md border border-stone-800 hover:border-amber-500/30 bg-stone-900/60"
-        >
-          Clear Chat
-        </button>
-      </div>
-
-      {/* Quick Prompt Suggestions */}
-      <div className="flex flex-wrap gap-1.5 pt-1">
-        {quickPrompts.map((prompt, idx) => (
-          <button
-            key={idx}
-            type="button"
-            onClick={() => handleSendMessage(prompt)}
-            disabled={isLoading}
-            className="text-[11px] px-2.5 py-1 rounded-full bg-amber-950/40 border border-amber-500/25 text-amber-300/90 hover:border-amber-400/60 hover:text-amber-200 transition-all text-left truncate max-w-full disabled:opacity-50 cursor-pointer"
-          >
-            💬 {prompt}
+        {messages.length > 1 && (
+          <button type="button" onClick={clearChat} className="text-xs font-medium text-ink-2 hover:text-ink">
+            Clear
           </button>
-        ))}
+        )}
       </div>
 
-      {/* Chat Messages Log */}
-      <div className="space-y-3 max-h-72 sm:max-h-80 overflow-y-auto pr-1">
+      <div role="log" aria-live="polite" className="max-h-80 space-y-4 overflow-y-auto px-5 py-4">
         {messages.map((msg, index) => {
           const isUser = msg.role === 'user';
           return (
-            <div
-              key={index}
-              className={`flex items-start gap-2.5 ${isUser ? 'justify-end' : 'justify-start'}`}
-            >
-              {!isUser && (
-                <div className="w-6 h-6 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs flex items-center justify-center shrink-0 mt-1">
-                  🏛️
-                </div>
-              )}
-
+            <div key={index} className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}>
               <div
-                className={`max-w-[85%] rounded-2xl px-4 py-3 text-xs sm:text-sm leading-relaxed ${
-                  isUser
-                    ? 'bg-amber-600 text-stone-950 font-medium rounded-br-none shadow-md shadow-amber-900/30'
-                    : 'bg-[#1e150e]/90 text-stone-200 border border-amber-500/20 rounded-bl-none shadow-md'
+                className={`max-w-[85%] whitespace-pre-line text-sm leading-relaxed ${
+                  isUser ? 'rounded-2xl rounded-br-sm bg-ink px-4 py-2.5 text-paper' : 'text-ink'
                 }`}
               >
-                <div className="whitespace-pre-line">{msg.content}</div>
+                {isUser ? msg.content : renderInlineMarkdown(msg.content)}
               </div>
-
-              {isUser && (
-                <div className="w-6 h-6 rounded-full bg-stone-800 border border-stone-700 text-stone-300 text-xs flex items-center justify-center shrink-0 mt-1">
-                  👤
-                </div>
-              )}
             </div>
           );
         })}
 
-        {/* Loading Spinner */}
-        {isLoading && (
-          <div className="flex items-center gap-2.5 text-xs text-amber-400 font-mono py-2">
-            <span className="w-4 h-4 border-2 border-amber-400 border-t-transparent rounded-full animate-spin" />
-            <span>Consulting historical chronicles...</span>
-          </div>
+        {isLoading && <p className="text-sm text-ink-3">Thinking…</p>}
+
+        {error && (
+          <p role="alert" className="rounded-sm border border-accent/30 bg-accent-soft px-3 py-2 text-sm text-accent-2">
+            {error}
+          </p>
         )}
 
-        {/* Error Notice */}
-        {error && (
-          <div className="p-3 rounded-xl border border-red-500/30 bg-red-950/40 text-red-200 text-xs flex items-start gap-2">
-            <span className="text-sm">⚠️</span>
-            <div className="flex-1">
-              <span className="font-semibold">Chat error: </span>
-              {error}
-            </div>
+        {messages.length === 1 && !isLoading && (
+          <div className="flex flex-wrap gap-2 pt-1">
+            {quickPrompts.map((prompt) => (
+              <button
+                key={prompt}
+                type="button"
+                onClick={() => handleSendMessage(prompt)}
+                className="rounded-full border border-line bg-card px-3 py-1.5 text-xs text-ink-2 hover:border-ink hover:text-ink"
+              >
+                {prompt}
+              </button>
+            ))}
           </div>
         )}
 
         <div ref={chatBottomRef} />
       </div>
 
-      {/* Input Box & Submit Button */}
-      <div className="pt-2 flex items-center gap-2">
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          handleSendMessage();
+        }}
+        className="flex items-center gap-2 border-t border-line p-3"
+      >
+        <label htmlFor="chat-input" className="sr-only">
+          Your question
+        </label>
         <input
+          id="chat-input"
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          onKeyDown={handleKeyDown}
-          placeholder={`Ask about ${monument.name.split(',')[0]}...`}
-          disabled={isLoading}
-          className="flex-1 px-4 py-2.5 rounded-xl bg-stone-900/90 border border-amber-500/30 text-amber-100 text-xs sm:text-sm placeholder:text-stone-500 focus:outline-none focus:border-amber-400 transition-colors disabled:opacity-50"
+          placeholder={`Ask about ${subject}…`}
+          className="min-w-0 flex-1 rounded-full border border-line bg-card px-4 py-2 text-sm text-ink placeholder:text-ink-3 focus:border-ink focus:outline-none"
         />
-
         <button
-          type="button"
-          onClick={() => handleSendMessage()}
-          disabled={isLoading || !input.trim()}
-          className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:brightness-110 active:scale-95 text-stone-950 font-bold text-xs sm:text-sm transition-all shadow-md shadow-amber-500/20 disabled:opacity-50 disabled:pointer-events-none cursor-pointer flex items-center gap-1.5"
+          type="submit"
+          disabled={!input.trim() || isLoading}
+          className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper transition hover:bg-accent disabled:opacity-40"
         >
-          <span>Ask</span>
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
-          </svg>
+          Ask
         </button>
-      </div>
-    </div>
+      </form>
+    </section>
   );
 }

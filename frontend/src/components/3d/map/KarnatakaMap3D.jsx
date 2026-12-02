@@ -17,10 +17,10 @@ export const MAP_CONFIG = {
   extrudeDepth: 0.35,
   bevelThickness: 0.08,
   bevelSize: 0.06,
-  mapColor: '#1c1510', // Deep bronze-obsidian stone
-  bevelColor: '#b45309', // Warm golden rim
-  pinColor: '#f59e0b',
-  userPinColor: '#10b981', // Emerald beacon for user GPS
+  mapColor: '#e7dccb', // Sandstone
+  bevelColor: '#c9b9a1',
+  pinColor: '#a3401b',
+  userPinColor: '#3f5a3a', // Moss green for the user's position
 };
 
 /**
@@ -86,7 +86,7 @@ function MonumentPin({ monument, isNearest, onSelect }) {
       <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0.15]} castShadow>
         <coneGeometry args={[0.07, 0.5, 12]} />
         <meshStandardMaterial
-          color={hovered ? '#fbbf24' : '#d97706'}
+          color={hovered ? '#c2410c' : '#a3401b'}
           roughness={0.2}
           metalness={0.85}
         />
@@ -96,33 +96,28 @@ function MonumentPin({ monument, isNearest, onSelect }) {
       <mesh position={[0, 0, 0.45]} castShadow>
         <sphereGeometry args={[hovered ? 0.22 : 0.16, 16, 16]} />
         <meshStandardMaterial
-          color={hovered ? '#fef08a' : '#fbbf24'}
-          emissive={hovered ? '#f59e0b' : '#d97706'}
-          emissiveIntensity={hovered ? 1.5 : 0.8}
+          color={hovered ? '#fdba74' : '#f3e1d6'}
+          emissive={hovered ? '#c2410c' : '#7f3014'}
+          emissiveIntensity={hovered ? 0.6 : 0.25}
           roughness={0.1}
           metalness={0.5}
         />
       </mesh>
 
       {/* Point light on the pin */}
-      <pointLight
-        color="#fbbf24"
-        intensity={hovered ? 2.5 : 1.2}
-        distance={3}
-      />
 
       {/* HTML Tooltip on Hover */}
       {hovered && (
         <Html position={[0, 0, 0.85]} center distanceFactor={10}>
-          <div className="bg-[#120d09]/95 border border-amber-400/60 rounded-xl px-3 py-2 shadow-2xl backdrop-blur-md pointer-events-none whitespace-nowrap text-center animate-card-entrance">
-            <div className="text-xs font-bold font-heritage text-amber-200">
+          <div className="pointer-events-none whitespace-nowrap rounded-md border border-line bg-card px-3 py-2 text-center shadow-lg">
+            <div className="font-display text-sm font-medium text-ink">
               {monument.name.split(',')[0]}
             </div>
-            <div className="text-[10px] text-amber-400/80 font-mono">
-              {monument.district} District &bull; {monument.dynasty}
+            <div className="text-[11px] text-ink-2">
+              {monument.district} · {monument.dynasty}
             </div>
-            <div className="text-[9px] text-stone-400 mt-0.5">
-              Click to view chronicles &rarr;
+            <div className="mt-0.5 text-[10px] font-medium text-accent">
+              Click to open &rarr;
             </div>
           </div>
         </Html>
@@ -216,14 +211,14 @@ function UserGPSMarker({ coords, nearestMonument }) {
               ]}
             />
           </bufferGeometry>
-          <lineBasicMaterial color="#34d399" linewidth={2} transparent opacity={0.8} />
+          <lineBasicMaterial color="#3f5a3a" linewidth={2} transparent opacity={0.8} />
         </line>
       )}
 
       {/* Label */}
       <Html position={[0, 0, 0.6]} center distanceFactor={11}>
-        <div className="bg-emerald-950/90 border border-emerald-500/50 rounded-lg px-2 py-1 text-[10px] font-mono text-emerald-200 pointer-events-none whitespace-nowrap shadow-lg">
-          📍 You are here
+        <div className="pointer-events-none whitespace-nowrap rounded bg-moss px-2 py-1 text-[11px] font-medium text-white shadow">
+          You are here
         </div>
       </Html>
     </group>
@@ -263,8 +258,8 @@ function ExtrudedKarnatakaMesh() {
     <mesh geometry={geometry} castShadow receiveShadow>
       <meshStandardMaterial
         color={MAP_CONFIG.mapColor}
-        roughness={0.65}
-        metalness={0.35}
+        roughness={0.9}
+        metalness={0}
       />
     </mesh>
   );
@@ -286,30 +281,31 @@ export default function KarnatakaMap3D({
   onSelectMonument,
 }) {
   return (
-    <div className="relative w-full h-[400px] sm:h-[480px] rounded-3xl overflow-hidden border border-amber-500/30 bg-gradient-to-b from-[#140e0a] via-[#0e0906] to-[#070503] shadow-2xl">
+    <div className="relative h-[380px] w-full overflow-hidden rounded-sm border border-line bg-paper-2 sm:h-[460px]">
       {/* Interactive Canvas */}
       <Canvas
+        flat
         camera={{ position: [0, -6.8, 7.8], fov: 42 }}
         dpr={[1, Math.min(window.devicePixelRatio || 1, 2)]}
         gl={{ antialias: true, alpha: true }}
         className="w-full h-full"
       >
         {/* Soft dusk ambient light */}
-        <ambientLight intensity={0.5} color="#fed7aa" />
+        <ambientLight intensity={0.9} color="#ffffff" />
 
         {/* Golden spotlight illuminating the map center */}
         <spotLight
           position={[0, 0, 10]}
-          intensity={2.2}
-          color="#fef08a"
+          intensity={1.4}
+          color="#ffffff"
           angle={0.6}
           penumbra={0.7}
           castShadow
         />
 
         {/* Rim lights catching the beveled edges */}
-        <directionalLight position={[6, 4, 3]} intensity={1.2} color="#f59e0b" />
-        <directionalLight position={[-6, -4, 3]} intensity={0.8} color="#ea580c" />
+        <directionalLight position={[6, 4, 3]} intensity={1.0} color="#fff7ed" />
+        <directionalLight position={[-6, -4, 3]} intensity={0.4} color="#e7e5e4" />
 
         {/* Subtle animated grid beneath map */}
         <group position={[0, 0, -0.6]} rotation={[0, 0, 0]}>
@@ -317,10 +313,10 @@ export default function KarnatakaMap3D({
             args={[22, 22]}
             cellSize={0.8}
             cellThickness={0.5}
-            cellColor="#d97706"
+            cellColor="#d6cbb9"
             sectionSize={2.4}
             sectionThickness={1.0}
-            sectionColor="#f59e0b"
+            sectionColor="#c4b59e"
             fadeDistance={16}
           />
         </group>
@@ -360,21 +356,11 @@ export default function KarnatakaMap3D({
       </Canvas>
 
       {/* Map Header Overlay Label */}
-      <div className="absolute top-4 left-5 pointer-events-none">
-        <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
-          <span className="text-[11px] font-mono uppercase tracking-widest text-amber-400">
-            Interactive 3D Sovereign Map
-          </span>
-        </div>
-        <h3 className="text-lg sm:text-xl font-bold font-heritage text-amber-100 gold-text-glow">
-          State of Karnataka
-        </h3>
-      </div>
+
 
       {/* Drag & Hover helper pill */}
-      <div className="absolute bottom-4 right-5 text-[10px] font-mono text-amber-300/70 bg-[#120d09]/80 px-3 py-1.5 rounded-full border border-amber-500/30 backdrop-blur-sm pointer-events-none hidden sm:block">
-        ✦ Drag to tilt &bull; Hover pins for details &bull; Click to explore
+      <div className="pointer-events-none absolute bottom-3 right-4 hidden text-xs text-ink-3 sm:block">
+        Drag to tilt · Click a pin to open
       </div>
     </div>
   );
