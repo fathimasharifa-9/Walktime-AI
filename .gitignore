@@ -3,6 +3,13 @@
 .env.*
 .env.local
 *.env
+.envrc
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+service-account*.json
 !.env.example
 !backend/.env.example
 !frontend/.env.example
